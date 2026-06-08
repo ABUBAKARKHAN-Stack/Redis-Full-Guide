@@ -27,7 +27,9 @@ Make sure your Docker engine is running. Navigate to the **root** folder of this
 ```bash
 docker compose up -d
 ```
-*This starts a Redis instance at `redis://localhost:6379` and MongoDB at `mongodb://localhost:27017`.*
+*This starts:*
+* **Redis Stack** at `redis://localhost:6379` (with the **RedisInsight GUI** available at [http://localhost:8001](http://localhost:8001)).
+* **MongoDB** at `mongodb://localhost:27017`.*
 
 ### 2. Configure Environment Variables
 Inside this folder (`02_redis-local-setup`), create a `.env` file based on `.env-sample`:

@@ -42,11 +42,13 @@ cd Redis-Full-Guide
 ```
 
 ### 2. Run Local Databases (Docker)
-Ensure you have Docker and Docker Compose installed, then spin up the Redis and MongoDB containers:
+Ensure you have Docker and Docker Compose installed, then spin up the Redis Stack and MongoDB containers:
 ```bash
 docker compose up -d
 ```
-*This will start Redis on port `6379` and MongoDB on port `27017` in the background.*
+*This will start:*
+* **Redis Stack** (Redis server on port `6379` and **RedisInsight GUI** on port `8001`). Open [http://localhost:8001](http://localhost:8001) in your browser to visualize your Redis keys!
+* **MongoDB** on port `27017` in the background.
 
 ### 3. Navigate and Run Sub-Projects
 To run individual application examples (such as the local setup backend):
