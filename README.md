@@ -35,8 +35,8 @@ Follow these steps to clone the repository and run the local development environ
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/abubakaraijaz/Redis.git
-cd Redis
+git clone https://github.com/ABUBAKARKHAN-Stack/Redis-Full-Guide.git
+cd Redis-Full-Guide
 ```
 
 ### 2. Run Local Databases (Docker)
@@ -78,5 +78,5 @@ Contributions are welcome! If you find a typo, want to improve notes, or add mor
 ## 👨‍💻 Author
 
 **Abubakar Aijaz**
-* 🐙 **GitHub:** [github.com/abubakaraijaz](https://github.com/abubakaraijaz)
-* 💼 **LinkedIn:** [linkedin.com/in/abubakaraijaz](https://linkedin.com/in/abubakaraijaz)
+* 🐙 **GitHub:** [github.com/ABUBAKARKHAN-Stack](https://github.com/ABUBAKARKHAN-Stack)
+* 💼 **LinkedIn:** [linkedin.com/in/abubakar-aijaz-dev](https://pk.linkedin.com/in/abubakar-aijaz-dev)
