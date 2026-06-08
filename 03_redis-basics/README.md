@@ -9,11 +9,13 @@ This folder covers the fundamental CRUD (Create, Read, Update, Delete) operation
 In Redis, everything is stored as **Key-Value** pairs. To manage these, we use four basic operations:
 
 ### 1. Setting Data (`set`)
-* **Method:** `redis.set(key, value)`
+* **Method:** `redis.set(key, value, ...options)`
 * **Usage:** Used to store a value under a unique key.
 * **Arguments:** 
   * `Key` (string, must be unique)
   * `Value` (can be a string, number, or buffer)
+  * `Options` (optional: e.g., `"EX"`, `seconds` to set an expiration Time To Live (TTL))
+* **TTL (Time to Live):** By specifying `"EX"`, `3600`, you tell Redis to automatically delete the key after 3600 seconds (1 hour). By default, keys have no TTL and persist indefinitely.
 * **Best Practice:** For complex structures (like objects or arrays), serialize them into strings using `JSON.stringify()` before saving.
 
 ### 2. Getting Data (`get`)
@@ -31,6 +33,14 @@ In Redis, everything is stored as **Key-Value** pairs. To manage these, we use f
 * **Method:** `redis.exists(key)`
 * **Usage:** Checks if a key exists in the database.
 * **Returns:** `1` if the key exists, `0` if it does not.
+
+### 5. Checking Key TTL (`ttl`)
+* **Method:** `redis.ttl(key)`
+* **Usage:** Checks the remaining Time To Live (TTL) of an expiring key.
+* **Returns:** 
+  * The remaining TTL in seconds (e.g., `3599` if it has 1 hour left).
+  * `-1` if the key exists but does not have an associated expiration time.
+  * `-2` if the key does not exist.
 
 ---
 
@@ -83,7 +93,7 @@ npm run dev
 Once the server is running on `http://localhost:3000`, you can interact with the following API endpoints using Postman, Thunder Client, or cURL:
 
 ### 📥 1. Create / Update Banner Link
-Sets the banner link under the key `app:banner`.
+Sets the banner link under the key `app:banner` with a 1-hour (3600 seconds) expiration (TTL).
 * **Request:** `POST http://localhost:3000/banner`
 * **Body (JSON):**
   ```json
@@ -125,7 +135,19 @@ Verifies whether the banner key is set in Redis database.
   }
   ```
 
-### 🗑️ 4. Delete Banner Details
+### ⏱️ 4. Check Remaining TTL of Banner
+Retrieves the remaining Time To Live (in seconds) of the banner key.
+* **Request:** `GET http://localhost:3000/banner/ttl`
+* **Response:**
+  ```json
+  {
+    "status": 200,
+    "success": true,
+    "ttl": 3584
+  }
+  ```
+
+### 🗑️ 5. Delete Banner Details
 Removes the banner key from Redis.
 * **Request:** `DELETE http://localhost:3000/banner`
 * **Response:**
