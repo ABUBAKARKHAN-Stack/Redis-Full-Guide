@@ -18,16 +18,25 @@ Welcome to the **Redis Learning Journey** repository! 📚 This repository serve
 
 ## 📁 What You'll Find in This Repository
 
-This repository is organized into structured folders that mirror a step-by-step learning progression. The structure will continue to evolve as more advanced concepts, projects, and patterns are added.
+This repository is organized into structured folders that mirror a step-by-step learning progression. Each folder contains its own README with practical notes, code examples, and setup instructions.
 
-* **[01_foundation-of-redis/](file:///c:/Users/Abubakar%20Aijaz/Desktop/Redis/01_foundation-of-redis/readme.md)**
+* **[01_foundation-of-redis/](01_foundation-of-redis/readme.md)**
   Detailed conceptual notes covering Redis fundamentals, key characteristics, and real-world use cases (such as OTP verification, rate limiting, and caching).
-* **[02_redis-local-setup/](file:///c:/Users/Abubakar%20Aijaz/Desktop/Redis/02_redis-local-setup)**
+* **[02_redis-local-setup/](02_redis-local-setup)**
   A practical hands-on folder focused on running Redis locally using Docker Compose, integrating it with a Node.js/Express backend and MongoDB.
-* **[03_redis-basics/](file:///c:/Users/Abubakar%20Aijaz/Desktop/Redis/03_redis-basics)**
+* **[03_redis-basics/](03_redis-basics)**
   A hands-on folder covering Redis CRUD operations (Set, Get, Delete, Exists) via an Express.js API integration.
+* **[06_email_queue_with_redis_list/](06_email_queue_with_redis_list)**
+  A simple Redis queue example showing how to enqueue and process email jobs using Redis lists and the FIFO pattern.
 * **`docker-compose.yml`**
   A root-level Docker configuration file that makes spinning up Redis and MongoDB instances extremely simple.
+
+### 📚 Recommended Learning Path
+
+1. Start with [01_foundation-of-redis/](01_foundation-of-redis/readme.md) for the core concepts.
+2. Move to [02_redis-local-setup/](02_redis-local-setup) to run Redis locally.
+3. Practice basic Redis commands in [03_redis-basics/](03_redis-basics).
+4. Explore queue-based workflows in [06_email_queue_with_redis_list/](06_email_queue_with_redis_list).
 
 ---
 
